@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MW — Mesas Industriales | Fabricación a medida en AMBA</title>
+  <meta name="description" content="Mesas industriales de madera maciza (Pino, Eucalipto, Paraíso) y patas en U de hierro. Fabricación a pedido en 14 días corridos. Retiro en Banfield o envíos a CABA y GBA." />
+  <style>
+    :root {
+      --bg-page: #FAF7F2;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3EFE8;
+      --border: #E5DEC9;
+      --border-strong: #C9BEA6;
+      --text-main: #231F1D;
+      --text-muted: #665E57;
+      --wood-primary: #8B5A2B;
+      --wood-dark: #5C3A1B;
+      --wood-tint: #F7EFE6;
+      --wa-green: #16803C;
+      --wa-green-hover: #126931;
+      --shadow-sm: 0 2px 8px rgba(35, 31, 29, 0.04);
+      --shadow-md: 0 8px 24px rgba(35, 31, 29, 0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: var(--bg-page); color: var(--text-main); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+    button, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner { height: 68px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-seal {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(145deg, #9C6635, #6E431D);
+      border: 2px solid #D9C8B2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #FAF7F2; box-shadow: var(--shadow-sm);
+    }
+    .brand-seal svg { width: 22px; height: 14px; stroke: #FAF7F2; stroke-width: 2; fill: none; }
+    .brand-seal span { font-size: 9px; font-weight: 800; letter-spacing: 0.08em; line-height: 1; margin-top: 2px; }
+    .brand-name { display: block; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.03em; color: var(--text-main); }
+    .brand-loc { display: block; font-size: 0.75rem; color: var(--text-muted); }
+
+    .nav-links { display: none; gap: 1.75rem; font-size: 0.875rem; font-weight: 500; color: var(--text-muted); }
+    .nav-links a:hover { color: var(--wood-primary); }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+
+    .btn-nav {
+      background: var(--text-main); color: #FAF7F2;
+      font-size: 0.8rem; font-weight: 600; padding: 9px 16px; border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .btn-nav:hover { background: var(--wood-dark); }
+
+    .showroom-section { padding: 1.75rem 0 3.5rem; }
+    @media (min-width: 1024px) { .showroom-section { padding: 2.5rem 0 4rem; } }
+
+    .showroom-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: start; }
+    @media (min-width: 1024px) { .showroom-grid { grid-template-columns: 1.15fr 0.85fr; gap: 2.75rem; } }
+
+    .gallery-wrap { display: flex; flex-direction: column; gap: 12px; }
+    .main-photo-box {
+      position: relative; width: 100%; aspect-ratio: 4 / 3;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .main-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-caption-pill {
+      position: absolute; bottom: 14px; left: 14px;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(4px);
+      border: 1px solid var(--border); color: var(--text-main);
+      font-size: 0.75rem; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+    }
+    .thumbs-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .thumb-btn {
+      position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden;
+      border: 2px solid transparent; background: var(--bg-subtle); opacity: 0.72;
+      transition: all 0.15s;
+    }
+    .thumb-btn:hover { opacity: 1; }
+    .thumb-btn.active { border-color: var(--wood-primary); opacity: 1; box-shadow: var(--shadow-sm); }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .story-card {
+      margin-top: 1.25rem;
+      background: var(--wood-tint);
+      border: 1.5px solid #D9C3A8;
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .story-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .story-tag-group { display: flex; align-items: center; gap: 8px; }
+    .story-tag {
+      font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--wood-dark); background: #EAD8C3; padding: 3px 9px; border-radius: 6px;
+    }
+    .story-step-num { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+    .story-controls { display: flex; align-items: center; gap: 8px; }
+    .story-dots { display: flex; gap: 6px; margin-right: 4px; align-items: center; }
+    .story-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #CBB69D;
+      transition: all 0.2s ease; padding: 0;
+    }
+    .story-dot.active { background: var(--wood-dark); width: 18px; border-radius: 99px; }
+    .arrow-btn {
+      width: 34px; height: 34px; border-radius: 8px; border: 1px solid #CBB69D;
+      background: var(--bg-surface); display: flex; align-items: center; justify-content: center;
+      color: var(--wood-dark); font-size: 16px; font-weight: 700; transition: all 0.15s;
+    }
+    .arrow-btn:hover { border-color: var(--wood-primary); background: var(--wood-primary); color: #FFFFFF; }
+    .story-text { font-size: 0.94rem; font-weight: 500; color: var(--text-main); line-height: 1.55; min-height: 3.1em; }
+
+    .config-panel {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.4rem; box-shadow: var(--shadow-md);
+      display: flex; flex-direction: column; gap: 1.15rem;
+    }
+    .config-header h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+    .config-header p { font-size: 0.84rem; color: var(--text-muted); margin-top: 3px; }
+
+    .field-label {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--text-muted); margin-bottom: 6px;
+    }
+
+    .measure-list { display: flex; flex-direction: column; gap: 6px; }
+    .measure-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg-page);
+      text-align: left; transition: all 0.15s;
+    }
+    .measure-btn:hover { border-color: var(--border-strong); }
+    .measure-btn.active { border-color: var(--wood-primary); background: var(--wood-tint); }
+    .measure-dim { font-size: 0.86rem; font-weight: 700; color: var(--text-main); }
+    .measure-desc { font-size: 0.77rem; color: var(--text-muted); }
+    .measure-btn.active .measure-desc { color: var(--wood-dark); font-weight: 500; }
+
+    .chips-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .chip-btn {
+      padding: 8px 8px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg-page);
+      text-align: center; font-size: 0.83rem; font-weight: 600;
+      transition: all 0.15s;
+    }
+    .chip-btn:hover { border-color: var(--border-strong); }
+    .chip-btn.active { border-color: var(--wood-primary); background: var(--wood-tint); color: var(--wood-dark); }
+    .wood-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 5px; padding-left: 2px; }
+
+    .split-options { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+    @media (min-width: 480px) { .split-options { grid-template-columns: 1.25fr 0.85fr; } }
+
+    .tone-chip {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 6px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg-page);
+      font-size: 0.77rem; font-weight: 600; transition: all 0.15s;
+    }
+    .tone-chip:hover { border-color: var(--border-strong); }
+    .tone-chip.active { border-color: var(--wood-primary); background: var(--wood-tint); color: var(--wood-dark); }
+    .swatch { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); flex-shrink: 0; }
+    .chips-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+
+    .logistics-box {
+      background: var(--bg-page); border: 1px solid var(--border);
+      border-radius: 11px; padding: 11px 12px;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .zone-select {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: var(--bg-surface);
+      font-size: 0.83rem; font-weight: 600; color: var(--text-main);
+      outline: none; cursor: pointer;
+    }
+    .zone-select:focus { border-color: var(--wood-primary); }
+
+    .assembly-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.8rem; color: var(--text-main); cursor: pointer; user-select: none;
+    }
+    .assembly-left { display: flex; align-items: center; gap: 8px; }
+    .assembly-left input[type="checkbox"] {
+      width: 16px; height: 16px; accent-color: var(--wood-primary); cursor: pointer;
+    }
+    .assembly-price { font-weight: 700; color: var(--wood-dark); font-size: 0.78rem; white-space: nowrap; }
+    .delivery-note { font-size: 0.73rem; color: var(--text-muted); line-height: 1.4; }
+
+    .checkout-box {
+      padding-top: 0.9rem; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    .price-breakdown { display: flex; flex-direction: column; gap: 2px; }
+    .price-header { display: flex; align-items: baseline; justify-content: space-between; }
+    .price-title { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .price-sub { font-size: 0.75rem; color: var(--wa-green); font-weight: 600; }
+    .price-detail-line { font-size: 0.74rem; color: var(--text-muted); text-align: right; }
+    .price-amount { font-size: 1.85rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; line-height: 1.1; }
+
+    .btn-wa {
+      width: 100%; background: var(--wa-green); color: #FFFFFF;
+      font-size: 0.88rem; font-weight: 700; padding: 13px 18px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 4px 12px rgba(22, 128, 60, 0.2); transition: background 0.15s;
+    }
+    .btn-wa:hover { background: var(--wa-green-hover); }
+
+    .trust-badges {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
+      font-size: 0.74rem; color: var(--text-muted);
+    }
+    .trust-item { display: flex; align-items: center; gap: 6px; }
+    .trust-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--wood-primary); flex-shrink: 0; }
+
+    .section-block { padding: 3.25rem 0; border-top: 1px solid var(--border); }
+    .section-title { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 0.35rem; }
+    .section-subtitle { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.75rem; }
+
+    .steps-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 768px) { .steps-grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+    .step-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.35rem; box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--wood-tint); color: var(--wood-dark);
+      font-size: 0.8rem; font-weight: 800; margin-bottom: 10px;
+    }
+    .step-card h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 5px; }
+    .step-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+    .specs-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 640px) { .specs-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .specs-grid { grid-template-columns: repeat(4, 1fr); } }
+    .spec-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.15rem;
+    }
+    .spec-card h4 { font-size: 0.85rem; font-weight: 700; color: var(--wood-dark); margin-bottom: 4px; }
+    .spec-card p { font-size: 0.82rem; color: var(--text-muted); }
+
+    .faq-list { display: flex; flex-direction: column; gap: 10px; max-width: 820px; }
+    details {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.25rem;
+    }
+    summary {
+      font-size: 0.92rem; font-weight: 700; cursor: pointer; list-style: none;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.2rem; color: var(--wood-primary); font-weight: 600; }
+    details[open] summary::after { content: "−"; }
+    details p { font-size: 0.86rem; color: var(--text-muted); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--bg-subtle); }
+
+    footer {
+      border-top: 1px solid var(--border); background: var(--bg-subtle);
+      padding: 2.25rem 0; font-size: 0.82rem; color: var(--text-muted);
+    }
+    .footer-inner { display: flex; flex-direction: column; gap: 8px; justify-content: space-between; }
+    @media (min-width: 768px) { .footer-inner { flex-direction: row; align-items: center; } }
+    .footer-strong { font-weight: 700; color: var(--text-main); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <div class="brand-seal" aria-hidden="true">
+          <svg viewBox="0 0 24 14">
+            <path d="M2 3h20M4 3v9M20 3v9M4 12h3M17 12h3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>MW</span>
+        </div>
+        <div>
+          <span class="brand-name">MW — MESAS INDUSTRIALES</span>
+          <span class="brand-loc">Retiro en Banfield · Envíos CABA y GBA</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#como-trabajamos">Cómo trabajamos</a>
+        <a href="#ficha-tecnica">Ficha técnica</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+
+      <a href="#configurador" class="btn-nav">Armar mi mesa</a>
+    </div>
+  </header>
+
+  <main id="configurador" class="showroom-section">
+    <div class="container showroom-grid">
+
+      <div>
+        <div class="gallery-wrap">
+          <div class="main-photo-box">
+            <img id="main-gallery-img" src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=1000&q=80" alt="Mesa industrial de madera maciza y patas de hierro" />
+            <span id="main-gallery-caption" class="photo-caption-pill">Vista general · Madera maciza y patas en U</span>
+          </div>
+
+          <div class="thumbs-row" id="gallery-thumbs">
+            <button type="button" class="thumb-btn active" onclick="seleccionarFoto(0)"><img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=400&q=70" alt="Vista general" /></button>
+            <button type="button" class="thumb-btn" onclick="seleccionarFoto(1)"><img src="https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?auto=format&fit=crop&w=400&q=70" alt="En comedor" /></button>
+            <button type="button" class="thumb-btn" onclick="seleccionarFoto(2)"><img src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=400&q=70" alt="Detalle tablero" /></button>
+            <button type="button" class="thumb-btn" onclick="seleccionarFoto(3)"><img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=400&q=70" alt="Estructura" /></button>
+            <button type="button" class="thumb-btn" onclick="seleccionarFoto(4)"><img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=400&q=70" alt="Muestrario" /></button>
+          </div>
+        </div>
+
+        <div class="story-card" aria-label="Sobre nuestro proyecto">
+          <div class="story-top">
+            <div class="story-tag-group">
+              <span id="story-label" class="story-tag">Quiénes somos</span>
+              <span id="story-step-num" class="story-step-num">1 / 3</span>
+            </div>
+            <div class="story-controls">
+              <div class="story-dots" id="story-dots">
+                <button type="button" class="story-dot active" onclick="irASlide(0)" aria-label="Slide 1"></button>
+                <button type="button" class="story-dot" onclick="irASlide(1)" aria-label="Slide 2"></button>
+                <button type="button" class="story-dot" onclick="irASlide(2)" aria-label="Slide 3"></button>
+              </div>
+              <button type="button" class="arrow-btn" onclick="moverSlide(-1)" aria-label="Anterior">&#8592;</button>
+              <button type="button" class="arrow-btn" onclick="moverSlide(1)" aria-label="Siguiente">&#8594;</button>
+            </div>
+          </div>
+          <p id="story-content" class="story-text">
+            Sabemos trabajar la madera desde chicos como oficio de familia, y hoy decidimos armar nuestro propio proyecto profesional.
+          </p>
+        </div>
+      </div>
+
+      <div class="config-panel">
+        <div class="config-header">
+          <h1>Configurá tu mesa</h1>
+          <p>Elegí medida, madera, terminación y zona de entrega.</p>
+        </div>
+
+        <div>
+          <div class="field-label">
+            <span>1. Medida</span>
+            <span>Altura final: 75–77 cm</span>
+          </div>
+          <div class="measure-list" id="opt-medida">
+            <button type="button" data-val="120x70" onclick="elegirOpcion('medida', '120x70', this)" class="measure-btn">
+              <span class="measure-dim">120 × 70 cm</span>
+              <span class="measure-desc">4 personas · Espacios compactos</span>
+            </button>
+            <button type="button" data-val="140x80" onclick="elegirOpcion('medida', '140x80', this)" class="measure-btn active">
+              <span class="measure-dim">140 × 80 cm</span>
+              <span class="measure-desc">Medida estrella · 4 a 6 personas</span>
+            </button>
+            <button type="button" data-val="160x80" onclick="elegirOpcion('medida', '160x80', this)" class="measure-btn">
+              <span class="measure-dim">160 × 80 cm</span>
+              <span class="measure-desc">6 personas cómodas</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label">
+            <span>2. Madera maciza (3 a 4 cm espesor)</span>
+          </div>
+          <div class="chips-3" id="opt-madera">
+            <button type="button" data-val="Pino" onclick="elegirOpcion('madera', 'Pino', this)" class="chip-btn">Pino</button>
+            <button type="button" data-val="Eucalipto" onclick="elegirOpcion('madera', 'Eucalipto', this)" class="chip-btn">Eucalipto</button>
+            <button type="button" data-val="Paraiso" onclick="elegirOpcion('madera', 'Paraiso', this)" class="chip-btn active">Paraíso</button>
+          </div>
+          <p id="wood-description" class="wood-note">
+            Paraíso macizo: veta marcada, excelente estabilidad y terminación premium.
+          </p>
+        </div>
+
+        <div class="split-options">
+          <div>
+            <div class="field-label"><span>3. Tono de tinta</span></div>
+            <div class="chips-3" id="opt-tono">
+              <button type="button" data-val="Natural" onclick="elegirOpcion('tono', 'Natural', this)" class="tone-chip active">
+                <span class="swatch" style="background:#D8A878;"></span>
+                <span>Natural</span>
+              </button>
+              <button type="button" data-val="Roble Claro" onclick="elegirOpcion('tono', 'Roble Claro', this)" class="tone-chip">
+                <span class="swatch" style="background:#B37B46;"></span>
+                <span>Roble</span>
+              </button>
+              <button type="button" data-val="Nogal" onclick="elegirOpcion('tono', 'Nogal', this)" class="tone-chip">
+                <span class="swatch" style="background:#56351E;"></span>
+                <span>Nogal</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label"><span>4. Laca protectora</span></div>
+            <div class="chips-2" id="opt-acabado">
+              <button type="button" data-val="Satinado" onclick="elegirOpcion('acabado', 'Satinado', this)" class="chip-btn active">Satinado</button>
+              <button type="button" data-val="Brillante" onclick="elegirOpcion('acabado', 'Brillante', this)" class="chip-btn">Brillante</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label"><span>5. Entrega y armado</span></div>
+          <div class="logistics-box">
+            <select id="select-zona" onchange="cambiarZona(this.value)" class="zone-select" aria-label="Seleccionar zona de entrega">
+              <option value="retiro">Retiro en Banfield (Coordinando día y hora) — Sin cargo</option>
+              <option value="sur_cercano" selected>Envío Zona Sur cercana (Lomas, Banfield, Temperley, Adrogué, Lanús, M. Grande) — +$18.000</option>
+              <option value="caba_sur_ext">Envío CABA / Avellaneda / Quilmes / Alte. Brown / Ezeiza — +$30.000</option>
+              <option value="gba_norte_oeste">Envío GBA Oeste / Norte (Morón, Ramos, San Martín, V. López, S. Isidro) — +$45.000</option>
+            </select>
+
+            <label class="assembly-row" id="assembly-wrapper">
+              <span class="assembly-left">
+                <input type="checkbox" id="check-armado" onchange="cambiarArmado(this.checked)" />
+                <span>Sumar armado en domicilio (atornillado de patas)</span>
+              </span>
+              <span class="assembly-price">+$15.000</span>
+            </label>
+
+            <p id="delivery-note" class="delivery-note">
+              Entregamos la mesa embalada (tablero + patas en U + tornillos) y la desempaquetamos delante tuyo para verificar su estado.
+            </p>
+          </div>
+        </div>
+
+        <div class="checkout-box">
+          <div class="price-header">
+            <div>
+              <span class="price-title">Total estimado</span>
+              <span class="price-sub" style="display:block;">50% seña · 50% contra entrega</span>
+            </div>
+            <div class="price-breakdown">
+              <span id="precio-display" class="price-amount">$604.000</span>
+              <span id="precio-desglose" class="price-detail-line">Mesa $586.000 + Envío $18.000</span>
+            </div>
+          </div>
+
+          <a id="btn-whatsapp" href="#" target="_blank" rel="noopener" class="btn-wa">
+            Consultar y encargar por WhatsApp
+          </a>
+
+          <div class="trust-badges">
+            <div class="trust-item"><span class="trust-dot"></span><span>Entrega en 14 días corridos</span></div>
+            <div class="trust-item"><span class="trust-dot"></span><span>Emitimos Factura C</span></div>
+            <div class="trust-item"><span class="trust-dot"></span><span>Desempaquetado en el acto</span></div>
+            <div class="trust-item"><span class="trust-dot"></span><span>Retiro sin cargo en Banfield</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <section id="como-trabajamos" class="section-block">
+    <div class="container">
+      <h2 class="section-title">Cómo trabajamos tu pedido</h2>
+      <p class="section-subtitle">Un proceso simple y transparente para que sepas en qué instancia está tu mesa.</p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h3>Definís medida y envío</h3>
+          <p>Nos escribís por WhatsApp con tu configuración, confirmamos el envío a tu barrio o retiro en Banfield y despejamos cualquier duda.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h3>Seña del 50% y fabricación</h3>
+          <p>Con la seña por transferencia ingresamos tu mesa al taller (plazo de 14 días corridos) y te compartimos fotos del avance.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h3>Entrega y saldo restante</h3>
+          <p>La llevamos embalada (tablero + patas en U + kit de tornillos), la desempaquetamos delante tuyo y abonás el 50% restante.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ficha-tecnica" class="section-block">
+    <div class="container">
+      <h2 class="section-title">Construcción y materiales</h2>
+      <p class="section-subtitle">Detalles técnicos pensados para el uso diario y la estabilidad a lo largo del tiempo.</p>
+
+      <div class="specs-grid">
+        <div class="spec-card">
+          <h4>Tablero de madera maciza</h4>
+          <p>Espesor de 3 a 4 cm en Pino, Eucalipto alistonado o Paraíso macizo, lijado progresivo hasta grano fino.</p>
+        </div>
+        <div class="spec-card">
+          <h4>Protección poliuretánica</h4>
+          <p>Aplicamos 3 manos de laca poliuretánica (Satinada o Brillante) que sella la madera contra líquidos y uso cotidiano.</p>
+        </div>
+        <div class="spec-card">
+          <h4>Patas en U estructurales</h4>
+          <p>Caño estructural de 1,6 mm (calibre 16) de 60×30 o 80×40 mm según medida, con soldaduras pulidas y pintura negra.</p>
+        </div>
+        <div class="spec-card">
+          <h4>Fijación y apoyos</h4>
+          <p>Planchuela superior con agujeros ovalados (permite la dilatación natural de la madera) y regatones plásticos para cuidar el piso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas" class="section-block">
+    <div class="container">
+      <h2 class="section-title">Preguntas frecuentes</h2>
+      <p class="section-subtitle">Respuestas rápidas antes de encargar tu mesa.</p>
+
+      <div class="faq-list">
+        <details>
+          <summary>¿La mesa viene armada o desarmada?</summary>
+          <p>Se entrega desarmada y embalada (tablero protegido + 2 patas en U + kit de tornillos), lo que facilita subirla por cualquier escalera o ascensor sin riesgo de golpes. Al entregarla, la desempaquetamos delante tuyo para que revises todo. Si preferís que la dejemos armada, podés sumar el servicio opcional de armado en domicilio (+$15.000).</p>
+        </details>
+        <details>
+          <summary>¿Cómo funciona el envío o el retiro?</summary>
+          <p>Podés retirar sin cargo por nuestro domicilio en Banfield coordinando día y franja horaria. Si necesitás envío, realizamos entregas puerta a puerta en Zona Sur, CABA y GBA con tarifas según la zona (seleccionables en el cotizador).</p>
+        </details>
+        <details>
+          <summary>¿Cómo se limpia y mantiene la madera?</summary>
+          <p>Gracias a las 3 manos de laca poliuretánica, no necesita ceras ni productos especiales. Se limpia con un paño apenas húmedo y se seca en el momento. Evitá apoyar ollas recién salidas del fuego directamente sobre la madera.</p>
+        </details>
+        <details>
+          <summary>¿Emiten factura?</summary>
+          <p>Sí, somos un emprendimiento registrado y emitimos Factura C por el total de tu compra.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-strong">MW — MESAS INDUSTRIALES</span> · Banfield / Llavallol, Zona Sur GBA.
+      </div>
+      <div>
+        Atención directa por WhatsApp · Cobertura en todo AMBA.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var TELEFONO_WA = "5491100000000";
+
+    var CATALOGO = {
+      "120x70": { Pino: 250000, Eucalipto: 350000, Paraiso: 462000 },
+      "140x80": { Pino: 310000, Eucalipto: 430000, Paraiso: 586000 },
+      "160x80": { Pino: 350000, Eucalipto: 490000, Paraiso: 649000 }
+    };
+
+    var ZONAS_ENVIO = {
+      retiro: { label: "Retiro en Banfield (sin cargo)", costo: 0 },
+      sur_cercano: { label: "Envio Zona Sur cercana", costo: 18000 },
+      caba_sur_ext: { label: "Envio CABA / Sur extendido", costo: 30000 },
+      gba_norte_oeste: { label: "Envio GBA Oeste / Norte", costo: 45000 }
+    };
+    var COSTO_ARMADO = 15000;
+
+    var DESCRIPCION_MADERA = {
+      Pino: "Pino seleccionado: liviano, calido y accesible, ideal para uso diario protegido con laca.",
+      Eucalipto: "Eucalipto alistonado: madera semidura de buena densidad, tono rosado suave y gran firmeza.",
+      Paraiso: "Paraiso macizo: veta marcada, excelente estabilidad y terminacion premium."
+    };
+
+    var GALERIA = [
+      {
+        src: "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=1000&q=80",
+        caption: "Vista general · Madera maciza y patas en U"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?auto=format&fit=crop&w=1000&q=80",
+        caption: "En comedor · Proporcion ideal con sillas"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=1000&q=80",
+        caption: "Detalle de tablero · Veta natural y laca poliuretanica"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1000&q=80",
+        caption: "Estructura · Herreria firme y terminacion prolija"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1000&q=80",
+        caption: "Muestrario · Tonos Natural, Roble Claro y Nogal"
+      }
+    ];
+
+    var SLIDES_HISTORIA = [
+      {
+        tag: "Quienes somos",
+        text: "Sabemos trabajar la madera desde chicos como oficio de familia, y hoy decidimos armar nuestro propio proyecto profesional."
+      },
+      {
+        tag: "Como trabajamos",
+        text: "Aplicamos las tecnicas adecuadas en cada etapa: madera maciza seleccionada, bases de hierro firme y proteccion poliuretanica para asegurar resistencia y durabilidad real."
+      },
+      {
+        tag: "Trato directo",
+        text: "Fabricamos tu mesa a pedido en 14 dias corridos. Hablas directo con nosotros desde la primera consulta hasta que la recibis en tu casa."
+      }
+    ];
+
+    var estado = {
+      medida: "140x80",
+      madera: "Paraiso",
+      tono: "Natural",
+      acabado: "Satinado",
+      zona: "sur_cercano",
+      armado: false,
+      slideIdx: 0
+    };
+
+    function formatearARS(valor) {
+      return "$" + valor.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function actualizarConfigurador() {
+      var precioMesa = CATALOGO[estado.medida][estado.madera];
+      var infoZona = ZONAS_ENVIO[estado.zona];
+      var esRetiro = estado.zona === "retiro";
+
+      var checkArmado = document.getElementById("check-armado");
+      var assemblyWrapper = document.getElementById("assembly-wrapper");
+      var deliveryNote = document.getElementById("delivery-note");
+
+      if (esRetiro) {
+        estado.armado = false;
+        checkArmado.checked = false;
+        checkArmado.disabled = true;
+        assemblyWrapper.style.opacity = "0.5";
+        deliveryNote.textContent = "Retiras la mesa embalada (tablero + patas en U + tornillos) en Banfield coordinando dia y horario.";
+      } else {
+        checkArmado.disabled = false;
+        assemblyWrapper.style.opacity = "1";
+        deliveryNote.textContent = "Entregamos la mesa embalada (tablero + patas en U + tornillos) y la desempaquetamos delante tuyo para verificar su estado.";
+      }
+
+      var costoEnvio = infoZona.costo;
+      var costoArmado = estado.armado ? COSTO_ARMADO : 0;
+      var total = precioMesa + costoEnvio + costoArmado;
+
+      document.getElementById("precio-display").textContent = formatearARS(total);
+      document.getElementById("wood-description").textContent = DESCRIPCION_MADERA[estado.madera];
+
+      var partesDesglose = ["Mesa " + formatearARS(precioMesa)];
+      if (costoEnvio > 0) {
+        partesDesglose.push("Envio " + formatearARS(costoEnvio));
+      } else {
+        partesDesglose.push("Retiro $0");
+      }
+      if (costoArmado > 0) {
+        partesDesglose.push("Armado " + formatearARS(costoArmado));
+      }
+      document.getElementById("precio-desglose").textContent = partesDesglose.join(" + ");
+
+      var nombreMadera = estado.madera === "Paraiso" ? "Paraiso" : estado.madera;
+      var textoEntrega = esRetiro
+        ? "Retiro en Banfield (sin cargo)"
+        : infoZona.label + " (" + formatearARS(costoEnvio) + ")" + (estado.armado ? " + Armado en domicilio (" + formatearARS(costoArmado) + ")" : " (desarmada, desempaquetado en el acto)");
+
+      var lineas = [
+        "Hola MW Mesas Industriales! Me gustaria consultar para encargar una mesa:",
+        "- Medida: " + estado.medida + " cm",
+        "- Madera: " + nombreMadera,
+        "- Tono: " + estado.tono,
+        "- Acabado: Laca " + estado.acabado,
+        "- Entrega: " + textoEntrega,
+        "- Total estimado: " + formatearARS(total) + " (50% sena / 50% saldo)",
+        "",
+        "Me confirman disponibilidad y fecha estimada?"
+      ];
+      var mensaje = lineas.join("%0A");
+
+      document.getElementById("btn-whatsapp").href =
+        "https://wa.me/" + TELEFONO_WA + "?text=" + encodeURI(mensaje);
+    }
+
+    function elegirOpcion(clave, valor, btnClicado) {
+      var padre = btnClicado.parentElement;
+      var hermanos = padre.querySelectorAll("button");
+      for (var i = 0; i < hermanos.length; i++) {
+        hermanos[i].classList.remove("active");
+      }
+      btnClicado.classList.add("active");
+      estado[clave] = valor;
+      actualizarConfigurador();
+    }
+
+    function cambiarZona(valor) {
+      estado.zona = valor;
+      actualizarConfigurador();
+    }
+
+    function cambiarArmado(marcado) {
+      estado.armado = marcado;
+      actualizarConfigurador();
+    }
+
+    function seleccionarFoto(idx) {
+      var item = GALERIA[idx];
+      document.getElementById("main-gallery-img").src = item.src;
+      document.getElementById("main-gallery-caption").textContent = item.caption;
+      var thumbs = document.querySelectorAll(".thumb-btn");
+      for (var i = 0; i < thumbs.length; i++) {
+        if (i === idx) {
+          thumbs[i].classList.add("active");
+        } else {
+          thumbs[i].classList.remove("active");
+        }
+      }
+    }
+
+    function irASlide(nuevoIdx) {
+      estado.slideIdx = (nuevoIdx + SLIDES_HISTORIA.length) % SLIDES_HISTORIA.length;
+      var slide = SLIDES_HISTORIA[estado.slideIdx];
+      document.getElementById("story-label").textContent = slide.tag;
+      document.getElementById("story-content").textContent = slide.text;
+      document.getElementById("story-step-num").textContent = (estado.slideIdx + 1) + " / " + SLIDES_HISTORIA.length;
+
+      var dots = document.querySelectorAll("#story-dots .story-dot");
+      for (var i = 0; i < dots.length; i++) {
+        if (i === estado.slideIdx) {
+          dots[i].classList.add("active");
+        } else {
+          dots[i].classList.remove("active");
+        }
+      }
+    }
+
+    function moverSlide(delta) {
+      irASlide(estado.slideIdx + delta);
+    }
+
+    actualizarConfigurador();
+  </script>
+</body>
+</html>
