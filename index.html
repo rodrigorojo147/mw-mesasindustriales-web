@@ -275,6 +275,13 @@
     .footer-inner { display: flex; flex-direction: column; gap: 8px; justify-content: space-between; }
     @media (min-width: 768px) { .footer-inner { flex-direction: row; align-items: center; } }
     .footer-strong { font-weight: 700; color: var(--text-main); }
+    @media (max-width: 600px) {
+    header { padding: 14px 14px !important; gap: 10px !important; }
+    header h1, .brand-title { font-size: 1rem !important; line-height: 1.2 !important; }
+    header p, .brand-sub { font-size: 0.78rem !important; line-height: 1.3 !important; }
+    header a, header button { padding: 8px 12px !important; font-size: 0.8rem !important; white-space: nowrap !important; }
+    }
+    
   </style>
 </head>
 <body>
@@ -669,23 +676,14 @@
         ? "Retiro en Banfield (sin cargo)"
         : infoZona.label + " (" + formatearARS(costoEnvio) + ")" + (estado.armado ? " + Armado en domicilio (" + formatearARS(costoArmado) + ")" : " (desarmada, desempaquetado en el acto)");
 
-      var lineas = [
-        "Hola MW Mesas Industriales! Me gustaria consultar para encargar una mesa:",
-        "- Medida: " + estado.medida + " cm",
-        "- Madera: " + nombreMadera,
-        "- Tono: " + estado.tono,
-        "- Acabado: Laca " + estado.acabado,
-        "- Entrega: " + textoEntrega,
-        "- Total estimado: " + formatearARS(total) + " (50% sena / 50% saldo)",
-        "",
-        "Me confirman disponibilidad y fecha estimada?"
-      ];
-      var mensaje = lineas.join("%0A");
+            var mensaje = "Hola MW! Estuve viendo la web y me interesa consultar por una mesa industrial en " + nombreMadera + " de " + estado.medida + " (tono " + estado.tono + ", acabado " + estado.acabado + "). ¿Qué disponibilidad tienen?";
 
-      document.getElementById("btn-whatsapp").href =
+           document.getElementById("btn-whatsapp").href =
         "https://wa.me/" + TELEFONO_WA + "?text=" + encodeURI(mensaje);
-    }
+  
 
+      }
+         
     function elegirOpcion(clave, valor, btnClicado) {
       var padre = btnClicado.parentElement;
       var hermanos = padre.querySelectorAll("button");
